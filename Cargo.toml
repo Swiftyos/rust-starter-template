@@ -1,0 +1,29 @@
+[workspace]
+members = [
+  "crates/app",
+  "crates/xtask",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+version  = "0.1.0"
+description = "Rust template"
+license = "MIT"
+
+# ---------- central dependencies (single‑source‑of‑truth) -------------------
+[workspace.dependencies]
+# --- CLI argument parsing ---
+clap = { version = "4", features = ["derive"] }
+
+# --- Error handling ---
+anyhow = "1"
+
+# --- Shell scripting ---
+xshell = "0.2"
+
+# --------------------------- workspace lints --------------------------------
+[workspace.lints.rust]
+warnings       = "deny"
+unused_imports = "deny"
+unsafe_code    = "forbid"

@@ -1,0 +1,13 @@
+[profile.default]
+# Run only unit tests (lib and bin tests, exclude integration tests) 
+# example: and not (package(posthog) | package(openai))
+default-filter = '(kind(lib) + kind(bin))'
+
+[profile.vendor]
+# Run only unit tests (lib and bin tests, exclude integration tests)
+# example: and (package(posthog) | package(openai))
+default-filter = '(kind(lib) + kind(bin))'
+
+[profile.integration]
+# Run only integration tests
+default-filter = 'kind(test)'

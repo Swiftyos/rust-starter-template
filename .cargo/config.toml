@@ -1,0 +1,6 @@
+[alias]
+x = "run --package xtask --"
+xp = "run --package xtask -- pre-commit"
+t = "nextest run"
+ti = "nextest run --profile integration"
+a = "run --bin app"
