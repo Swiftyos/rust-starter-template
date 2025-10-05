@@ -1,46 +1,16 @@
-# Rust-Template
+# Multi Crate Rust Template with xtask automation
 
-This is a basic template repo for rust projects
+This repository provides a template for starting robust, multi-crate Rust projects. It includes an `xtask` crate for automating common project tasks, and has served as the foundation for all my large Rust projects. The main features are:
 
-## Philosophy
+- **Pre-configured Cargo aliases:** Shortcuts for common commands to speed up your workflow.
+- **Dependency budget:** Enforces a maximum number of dependencies to help prevent bloat and keep your project maintainable.
+- **xtask crate:** Contains custom scripts for managing your repository, including:
+  - `pre-commit`: Runs formatting, linting, and tests before each commit.
+  - `install-hooks`: Installs the `pre-commit` command as a Git hook for automatic checks.
+- **Strict Clippy settings:** Ensures high code quality by catching more issues during linting.
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** for best practices and tips on writing high-quality Rust code.
 
-This template aims to provide a pragmatic, maintainable, and scalable starting point for Rust projects. It encourages clear separation of concerns, automation of repetitive tasks, and a focus on developer experience. The goal is to help teams ship reliable software quickly, while keeping technical debt and complexity under control.
-
-Key principles:
-- **Automation first**: Use scripts and tools to automate builds, checks, and common workflows.
-- **Clarity over cleverness**: Prefer readable, idiomatic Rust and simple project structure.
-- **Incremental improvement**: Make it easy to refactor, test, and evolve the codebase.
-- **Explicit dependencies**: Track and review dependencies to avoid bloat and supply chain risk.
-
-## Best Practices
-
-- **Use `xtask` for project automation**: Centralize custom scripts and workflows in the `xtask` crate.
-- **Keep dependencies lean**: Regularly review and justify new dependencies. Use the `.dependency-baseline` file to track and enforce a dependency budget.
-- **Document decisions**: Record architectural and dependency choices in the repo (see `CONTRIBUTING.md`).
-- **Enforce formatting and linting**: Use `cargo fmt` and `cargo clippy` in pre-commit hooks.
-- **Test thoroughly**: Use [nextest](https://nexte.st/) for fast, reliable test runs. Separate unit and integration tests.
-- **Prefer small, focused PRs**: Make code reviews easier and reduce merge conflicts.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for more details and workflow guidelines.
-
-### Dependency Budget
-
-Every dependency increases maintenance and security risk. To keep things manageable, this template enforces a "dependency budget" —a maximum number of unique (non-dev) dependencies allowed in the workspace.
-
-- The budget is set in `crates/xtask/src/cmds/core.rs` as `DEPENDENCY_BUDGET`.
-- Typical values:
-  - Small projects: 100–150
-  - Medium projects: 200–300
-  - Large monorepos: 300–400 (higher only with strong justification)
-- Lower budgets encourage careful selection and regular pruning of dependencies.
-- Adjust the budget as the project grows, but review increases critically.
-
-**Best practices:**
-- Justify and document every new dependency in PRs.
-- Prefer the standard library and well-maintained crates.
-- Regularly remove unused or obsolete dependencies.
-
-A disciplined dependency budget keeps the project lightweight, secure, and easy to maintain.
+This template is designed to help you start new Rust projects with best practices and automation already in place.
 
 ## Setup
 
@@ -59,6 +29,26 @@ A disciplined dependency budget keeps the project lightweight, secure, and easy 
    - Edit the `Cargo.toml` files and replace the package name with your project's name.
 
 You're ready to start hacking!
+
+## Dependency Budget
+
+Every dependency increases maintenance and security risk. To keep things manageable, this template enforces a "dependency budget" —a maximum number of unique (non-dev) dependencies allowed in the workspace.
+
+- The budget is set in `crates/xtask/src/cmds/core.rs` as `DEPENDENCY_BUDGET`.
+- Typical values:
+  - Small projects: 100–150
+  - Medium projects: 200–300
+  - Large monorepos: 300–400 (higher only with strong justification)
+- Lower budgets encourage careful selection and regular pruning of dependencies.
+- Adjust the budget as the project grows, but review increases critically.
+
+**Best practices:**
+- Justify and document every new dependency in PRs.
+- Prefer the standard library and well-maintained crates.
+- Regularly remove unused or obsolete dependencies.
+
+A disciplined dependency budget keeps the project lightweight, secure, and easy to maintain.
+
 
 ## Cargo Aliases
 
